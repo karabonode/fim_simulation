@@ -27,8 +27,7 @@ Wazuh continuously monitors critical system paths. Any change — modification, 
 | Component | Details |
 |-----------|---------|
 | **SIEM Platform** | Wazuh (self-hosted) |
-| **Monitored Agent** | `karabo.dedicated.co.za` — AlmaLinux (Cloud) |
-| **Agent IP** | `165.73.1.10` |
+| **Monitored Agent** | Cloud AlmaLinux Agent |
 | **FIM Engine** | Wazuh `syscheck` module |
 | **Monitored Paths** | `/etc`, `/usr/bin`, `/usr/sbin`, `/bin`, `/sbin`, `/boot` |
 
@@ -41,7 +40,7 @@ Wazuh continuously monitors critical system paths. Any change — modification, 
 SSH into the cloud server and confirm the `syscheck` module is configured and watching critical directories:
 
 ```bash
-ssh kalikarabo@165.73.1.10
+ssh <user>@<server-ip>
 
 # Check syscheck config
 sudo grep -A 20 "<syscheck>" /var/ossec/etc/ossec.conf
@@ -62,11 +61,11 @@ Expected output confirms directories being monitored:
 
 Open two tabs on the Wazuh dashboard before running any tests:
 
-**Tab 1:** `☰ → Integrity Monitoring → cloud-almalinux-prod`
+**Tab 1:** `☰ → Integrity Monitoring → <your-agent-name>`
 
 **Tab 2 (Security Events DQL):**
 ```
-agent.name: "karabo.dedicated.co.za" and rule.groups: "syscheck"
+agent.name: "<your-agent-name>" and rule.groups: "syscheck"
 ```
 
 Set time range to **Last 15 minutes** with auto-refresh enabled. This is the live detection window.
@@ -138,7 +137,7 @@ Alerts appear on the dashboard within 1–2 minutes.
 ### Phase 6 — Verify Results on Dashboard
 
 Navigate to:
-`☰ → Agents → karabo.dedicated.co.za → Integrity Monitoring`
+`☰ → Agents → <your-agent-name> → Integrity Monitoring`
 
 Expected findings:
 
@@ -148,7 +147,7 @@ Expected findings:
 
 Confirm with DQL:
 ```
-agent.name: "karabo.dedicated.co.za" and rule.groups: "syscheck"
+agent.name: "<your-agent-name>" and rule.groups: "syscheck"
 ```
 
 ---
